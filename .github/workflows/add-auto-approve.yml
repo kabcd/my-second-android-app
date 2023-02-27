@@ -2,14 +2,14 @@ name: Add auto-approve to PR
 
 on: issue_comment
 
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
   add_auto_approve:
     runs-on: ubuntu-latest
 
     steps:
       - name: Add auto-approve
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
         run: |
           node .github/actions-scripts/add-auto-approve.js
