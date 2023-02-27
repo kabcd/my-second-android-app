@@ -17,6 +17,9 @@ jobs:
       - name: Install Node dependencies
         run: npm install --no-save @actions/core @actions/github
 
+      - name: Grant permissions to script
+        run: chmod +x .github/actions-scripts/add-auto-approve.mjs
+
       - name: Add auto-approve
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
