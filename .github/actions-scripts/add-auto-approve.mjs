@@ -17,6 +17,6 @@ async function main() {
     issue_number: number,
     event: "APPROVE",
   });
-  setOutput("xtag", `Success when approve PR #${prNumber}`);
+  setOutput("xtag", `Success when approve PR #${number}`);
 }
 
