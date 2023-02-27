@@ -1,5 +1,5 @@
-const setOutput = require('@actions/core')
-const { context, getOctokit } = require('@actions/github')
+const setOutput = require('@actions/core');
+const { context, getOctokit } = require('@actions/github');
 
 const octokit = getOctokit(process.env.GITHUB_TOKEN);
 
