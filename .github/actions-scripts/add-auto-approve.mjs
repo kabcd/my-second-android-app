@@ -13,12 +13,15 @@ async function main() {
     payload: { number },
   } = context;
 
+ setOutput("owner", `#${owner}`);
+ setOutput("repo", `#${repo}`);
+ setOutput("number", `#${number}`);
+
   await octokit.rest.pulls.createReview({
     owner: owner,
     repo: repo,
-    issue_number: number,
+    pull_number: number,
     event: "APPROVE",
   });
-  setOutput("xtag", `Approve PR #${number}`);
 }
 
