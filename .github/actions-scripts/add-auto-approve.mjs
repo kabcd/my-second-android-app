@@ -1,25 +1,22 @@
-import * as core from "@actions/core";
-import * as github from "@actions/github";
+import { context, getOctokit } from "@actions/github";
+import { setOutput } from "@actions/core";
 
-async function run() {
-  const token = process.env.GH_TOKEN
-  const prNumber = context.payload.pull_request?.number;
-  const client = github.getOctokit(token);
+const octokit = getOctokit(process.env.GITHUB_TOKEN);
 
-  try {
-    const { owner, repo } = context.repo;
+main();
 
-    await client.rest.pulls.createReview({
-      owner: context.repo.owner,
-      repo: context.repo.repo,
-      pull_number: prNumber,
-      body: reviewMessage,
-      event: "APPROVE",
-    });
-    core.info(`Success when approve PR #${prNumber}`);
-  } catch (error) {
-    core.setFailed("error when approve PR");
-  }
+async function main() {
+  const {
+    repo: { owner, repo },
+    payload: { number },
+  } = context;
+
+  await octokit.rest.pulls.createReview({
+    owner: owner,
+    repo: repo,
+    issue_number: number,
+    event: "APPROVE",
+  });
+  setOutput("xtag", `Success when approve PR #${prNumber}`);
 }
 
-run();
