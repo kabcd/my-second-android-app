@@ -12,4 +12,4 @@ jobs:
     steps:
       - name: Add auto-approve
         run: |
-          node .github/actions-scripts/add-auto-approve.js
+          node .github/actions-scripts/add-auto-approve.mjs
