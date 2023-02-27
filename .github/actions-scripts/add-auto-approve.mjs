@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { context, getOctokit } from "@actions/github";
 import { setOutput } from "@actions/core";
 
