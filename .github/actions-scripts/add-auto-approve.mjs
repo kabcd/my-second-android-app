@@ -1,7 +1,5 @@
-#!/usr/bin/env node
-
-import { context, getOctokit } from "@actions/github";
-import { setOutput } from "@actions/core";
+const setOutput = require('@actions/core')
+const { context, getOctokit } = require('@actions/github')
 
 const octokit = getOctokit(process.env.GITHUB_TOKEN);
 
@@ -17,7 +15,7 @@ async function main() {
  setOutput("repo", `#${repo}`);
  setOutput("number", `#${number}`);
 
-  await octokit.rest.pulls.createReview({
+  await octokit.pulls.createReview({
     owner: owner,
     repo: repo,
     pull_number: number,
