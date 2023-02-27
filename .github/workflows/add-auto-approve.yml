@@ -2,6 +2,8 @@ name: Add auto-approve to PR
 
 on: issue_comment
 
+permissions: read-all|write-all
+
 jobs:
   add_auto_approve:
     runs-on: ubuntu-latest
