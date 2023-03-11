@@ -18,6 +18,11 @@ jobs:
       - name: 2. Create tag
         id: create_tag
         run: |
+          USER_EMAIL=$(git log -1 --pretty=%ae)
+          USER_NAME=$(git log -1 --pretty=%an)
+          echo "step0"
+          git config user.name "$USER_NAME"
+          git config user.email "USER_EMAIL"
           TAG_NAME="v4.0"
           echo "step1"
           TAG_MESSAGE=$(git log -1 --pretty=%B)
