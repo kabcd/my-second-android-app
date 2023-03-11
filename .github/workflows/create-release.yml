@@ -3,6 +3,9 @@ name: Create Release
 on:
   workflow_dispatch: { }
 
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
   build:
     name: Create Release
@@ -14,8 +17,6 @@ jobs:
           ref: misc/add_font
       - name: 2. Create tag
         id: create_tag
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG_NAME="v4.0"
           TAG_MESSAGE=$(git log -1 --pretty=%B)
@@ -25,8 +26,6 @@ jobs:
           echo "TAG_MESSAGE=$TAG_MESSAGE" >> TAG_MESSAGE
       - name: 2. Create Release
         uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ steps.create_tag.outputs.TAG_NAME }}
           release_name: Release ${{ steps.create_tag.outputs.TAG_NAME }}
