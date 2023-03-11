@@ -24,7 +24,7 @@ jobs:
           git config user.name "$USER_NAME"
           git config user.email "USER_EMAIL"
           
-          TAG_NAME="v5.0"
+          TAG_NAME="v8.0"
           TAG_MESSAGE=$(git log -1 --pretty=%B)
           git tag -a $TAG_NAME -m "$TAG_MESSAGE"
           git push --tags
