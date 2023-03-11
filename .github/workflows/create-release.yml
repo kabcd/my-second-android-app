@@ -12,11 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 1. Checkout code
+        id: step1
         uses: actions/checkout@v3
         with:
           ref: misc/add_font
       - name: 2. Create tag
-        id: create_tag
+        id: step2
         run: |
           USER_EMAIL=$(git log -1 --pretty=%ae)
           USER_NAME=$(git log -1 --pretty=%an)
@@ -31,11 +32,12 @@ jobs:
           echo "TAG_NAME=$TAG_NAME" >> GITHUB_OUTPUT
           echo "TAG_MESSAGE=$TAG_MESSAGE" >> GITHUB_OUTPUT
 
-      - name: 2. Create Release
+      - name: 3. Create Release
+        id: step3
         uses: actions/create-release@v1
         with:
-          tag_name: ${{ steps.create_tag.outputs.TAG_NAME }}
-          release_name: Release ${{ steps.create_tag.outputs.TAG_NAME }}
-          body: ${{ steps.create_tag.outputs.TAG_MESSAGE }}
+          tag_name: ${{ steps.step2.outputs.TAG_NAME }}
+          release_name: Release ${{ steps.step2.outputs.TAG_NAME }}
+          body: ${{ steps.step2.outputs.TAG_MESSAGE }}
           draft: false
           prerelease: false
