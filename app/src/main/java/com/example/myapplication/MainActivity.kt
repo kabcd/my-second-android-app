@@ -32,7 +32,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String) {
-    Text(text = "Hello $name!", fontFamily = FontFamily.Serif)
+    Text(text = "Hello $name!", fontFamily = FontFamily.Monospace)
 }
 
 @Preview(showBackground = true)
