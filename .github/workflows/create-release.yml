@@ -29,8 +29,8 @@ jobs:
           git tag -a $TAG_NAME -m "$TAG_MESSAGE"
           git push --tags
           
-          echo "TAG_NAME=$TAG_NAME" >> GITHUB_OUTPUT
-          echo "TAG_MESSAGE=$TAG_MESSAGE" >> GITHUB_OUTPUT
+          echo "TAG_NAME=$TAG_NAME" >> $GITHUB_OUTPUT
+          echo "TAG_MESSAGE=$TAG_MESSAGE" >> $GITHUB_OUTPUT
 
       - name: 3. Create Release
         id: step3
