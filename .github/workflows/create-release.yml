@@ -14,7 +14,7 @@ jobs:
         id: create_tag
         run: |
           TAG_NAME="v4.0"
-          git checkout misc/add_font
+          git checkout origin/misc/add_font
           TAG_MESSAGE=$(git log -1 --pretty=%B)
           git tag -a $TAG_NAME -m "$TAG_MESSAGE"
           git push --tags
