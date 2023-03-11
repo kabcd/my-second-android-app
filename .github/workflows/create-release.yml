@@ -1,0 +1,31 @@
+name: Create Release
+
+on:
+  workflow_dispatch: { }
+
+jobs:
+  build:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout code
+        uses: actions/checkout@v2
+      - name: 2. Create tag
+        id: create_tag
+        run: |
+          TAG_NAME="v4.0"
+          TAG_MESSAGE=$(git log -1 --pretty=%B)
+          git tag -a $TAG_NAME origin/misc/add_font -m "$TAG_MESSAGE"
+          git push --tags
+          echo "TAG_NAME=$TAG_NAME" >> TAG_NAME
+          echo "TAG_MESSAGE=$TAG_MESSAGE" >> TAG_MESSAGE
+      - name: 2. Create Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ steps.create_tag.outputs.TAG_NAME }}
+          release_name: Release ${{ steps.create_tag.outputs.TAG_NAME }}
+          body: ${{ steps.create_tag.outputs.TAG_MESSAGE }}
+          draft: false
+          prerelease: false
