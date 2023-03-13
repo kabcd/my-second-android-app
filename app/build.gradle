@@ -46,6 +46,13 @@ android {
     }
 }
 
+task renameAarArtifacts(type: Copy) {
+    from("libs/")
+    include '*.aar'
+    destinationDir file("libs/")
+    rename 'digital-journey-sdk-(.*).aar', "android-sdk-${fintechSdkVersion}.aar"
+}
+
 dependencies {
 
     implementation 'androidx.core:core-ktx:1.7.0'
