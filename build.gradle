@@ -8,3 +8,12 @@ plugins {
     id 'com.android.library' version '7.4.0' apply false
     id 'org.jetbrains.kotlin.android' version '1.7.0' apply false
 }
+
+def fintechSdkVersion = project.property("fintechSdkVersion")
+
+task renameAarArtifacts(type: Copy) {
+    from("libs/")
+    include '*.aar'
+    destinationDir file("libs/")
+    rename 'digital-journey-sdk-(.*).aar', "android-sdk-${fintechSdkVersion}.aar"
+}

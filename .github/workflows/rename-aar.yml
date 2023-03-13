@@ -1,0 +1,29 @@
+name: Rename aar
+
+on:
+  workflow_dispatch: { }
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  build:
+    name: Rename aar
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout code
+        id: step1
+        uses: actions/checkout@v3
+        with:
+          ref: misc/add_font
+      - name: 2. Rename file
+        id: step2
+        run: |
+          ./gradlew renameAarArtifacts fintechSdkVersion=2.9
+
+      - name: 3. Create Release
+        id: step3
+        uses: actions/upload-artifact@v3
+        with:
+          name: new-sdk
+          path: libs/android-sdk-2.9.aar
