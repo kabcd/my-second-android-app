@@ -40,9 +40,19 @@ def incrementBuildNumber() {
     return build
 }
 
+def readVersionName() {
+    def version = readVersion()
+    return "${version['major']}.${version['minor']}.${version['patch']}.${version['build']}"
+}
+
+
 task doBuildNumberIncrement {
     doLast {
         println "Incrementing build number..."
         incrementBuildNumber()
     }
+}
+
+ext {
+    readVersionName = this.&readVersionName
 }

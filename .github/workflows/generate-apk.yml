@@ -46,23 +46,40 @@ jobs:
       - name: 2. Checkout code
         uses: actions/checkout@v3
 
-      - name: 3. Assemble APK
-        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
-
-      - name: 4. Increment versions
-        run: ./gradlew doBuildNumberIncrement
-
-      - name: 5. Commit versions changes
+      - name: 3. Set Git User
         run: |
           git config user.name "Corina Cebuc"
           git config user.email "corina_cebuc@yahoo.com"
 
+      - name: 3. Assemble APK
+        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
+
+      - name: 4. Update feature toggles
+        run: |
+          FEATURE_TOGGLES=""
+          use_app_flag_secure = ${{ inputs.use_app_flag_secure }}"
+          enable_revelock_fraud_detection = ${{ inputs.enable_revelock_fraud_detection }}
+          if [ "$use_app_flag_secure" = true ]; then
+             FEATURE_TOGGLES+=$$use_app_flag_secure
+          if [ "$enable_revelock_fraud_detection" = true ]; then
+             FEATURE_TOGGLES+=enable_revelock_fraud_detection
+
+        BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+        BUILD_NUMBER=
+        USER_ENVIRONMENT=${{ inputs.build_type }}
+        ./github/actions-scripts/update-feature-toggle.sh $BRANCH_NAME $FEATURE_TOGGLES $BUILD_NUMBER $USER_ENVIRONMENT
+
+      - name: 5. Increment versions
+        run: ./gradlew doBuildNumberIncrement
+
+      - name: 6. Commit versions changes
+        run: |
           BRANCH_NAME="${GITHUB_REF#refs/heads/}"
           git add -A
           git commit -am "update_build_number [ci-skip]"
           git push origin "$BRANCH_NAME" 
 
-      - name: 6. Upload artifacts
+      - name: 7. Upload artifacts
         uses: actions/upload-artifact@v3
         with:
           name: smart-token-artifacts
