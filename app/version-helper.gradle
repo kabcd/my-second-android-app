@@ -43,6 +43,6 @@ def incrementBuildNumber() {
 task doBuildNumberIncrement {
     doLast {
         println "Incrementing build number..."
-        incrementBuildNumber(variant)
+        incrementBuildNumber()
     }
 }
