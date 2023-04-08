@@ -58,7 +58,7 @@ jobs:
           git config user.email "corina_cebuc@yahoo.com"
 
           BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          git pull origin "$BRANCH_NAME"
+          git add -A
           git commit -am "update_build_number [ci-skip]"
           git push origin "$BRANCH_NAME" 
 

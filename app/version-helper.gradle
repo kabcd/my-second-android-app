@@ -35,7 +35,7 @@ def incrementBuildNumber() {
         stream.close()
     }
 
-    println "Build number is now: " + build
+    println "Build number is now: " + version['build']
 
     return build
 }
