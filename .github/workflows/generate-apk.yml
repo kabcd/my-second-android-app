@@ -1,0 +1,67 @@
+name: Generate APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        type: choice
+        description: Please select the build type
+        options:
+          - assembleDebug
+          - assembleRelease
+
+      use_app_flag_secure:
+        type: boolean
+        description: Enable/disable preview and screenshot in application
+      enable_revelock_fraud_detection:
+        type: boolean
+        description: Enable/disable REVELOCK fraud detection
+
+      shield_toggle:
+        type: choice
+        description: Please change toggle for SHIELD (it should be ON only for RELEASE builds)
+        options:
+          - ON
+          - OFF
+      shield_device_type:
+        type: choice
+        description: Please select device type for SHIELD (it should be N/A only when shield is OFF)
+        options:
+          - REAL_DEVICE
+          - EMULATOR
+          - N/A
+
+jobs:
+  generate_apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Print inputs
+        run: |
+          echo "build_type is ${{ inputs.build_type }}"
+          echo "use_app_flag_secure is ${{ inputs.use_app_flag_secure }}"
+          echo "enable_revelock_fraud_detection is ${{ inputs.enable_revelock_fraud_detection }}"
+          echo "shield_toggle is ${{ inputs.shield_toggle }}"
+          echo "shield_device_type is ${{ inputs.shield_device_type }}"
+
+      - name: 2. Checkout code
+        uses: actions/checkout@v3
+
+      - name: 3. Assemble APK
+        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
+
+      - name: 4. Increment versions
+        run: ./gradlew doBuildNumberIncrement
+
+      - name: 5. Commit versions changes
+        run: |
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+          git pull origin "$BRANCH_NAME"
+          git commit -am "update_build_number [ci-skip]"
+          git push origin "$BRANCH_NAME" 
+
+      - name: 6. Upload artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: smart-token-artifacts
+          path: app/build/outputs/
+
