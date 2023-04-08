@@ -54,6 +54,9 @@ jobs:
 
       - name: 5. Commit versions changes
         run: |
+          git config user.name "Corina Cebuc"
+          git config user.email "corina_cebuc@yahoo.com"
+
           BRANCH_NAME="${GITHUB_REF#refs/heads/}"
           git pull origin "$BRANCH_NAME"
           git commit -am "update_build_number [ci-skip]"
