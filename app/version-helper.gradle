@@ -1,5 +1,5 @@
 def readVersion() {
-    def versionFile = new File(projectDir.path + "/src/main", 'version.properties')
+    def versionFile = new File(projectDir.path + "/src/main", 'versions.properties')
 
     def version = new Properties()
     def stream
@@ -20,7 +20,7 @@ def readVersion() {
 }
 
 def incrementBuildNumber() {
-    def versionFile = new File(projectDir.path + "/src/main", 'version.properties')
+    def versionFile = new File(projectDir.path + "/src/main", 'versions.properties')
 
     def version = readVersion()
 
