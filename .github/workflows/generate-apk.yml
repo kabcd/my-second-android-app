@@ -71,11 +71,14 @@ jobs:
           enable_revelock_fraud_detection="${{ inputs.enable_revelock_fraud_detection }}"
           if [ "$use_app_flag_secure" = true ]; then
              FEATURE_TOGGLES+="use_app_flag_secure;"
+          fi
+          
           if [ "$enable_revelock_fraud_detection" = true ]; then
              FEATURE_TOGGLES+="enable_revelock_fraud_detection;"
+          fi
           
           echo "FEATURE_TOGGLES=$FEATURE_TOGGLES"
-          echo "FEATURE_TOGGLES=$FEATURE_TOGGLES" >> $GITHUB_OUTPUT
+#          echo "FEATURE_TOGGLES=$FEATURE_TOGGLES" >> $GITHUB_OUTPUT
 
 #      - name: 5. Assemble APK
 #        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
