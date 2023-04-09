@@ -67,17 +67,17 @@ jobs:
       - name: 6. Update feature toggles
         id: step6
         run: |
-          FEATURE_TOGGLES="${{ inputs.feature_toggle }}"
-          chmod +x .github/actions-scripts/update-feature-toggle.sh "$FEATURE_TOGGLES"
+          FEATURE_TOGGLES=${{ inputs.feature_toggle }}
+          .github/actions-scripts/update-feature-toggle.sh "$FEATURE_TOGGLES"
 
       - name: 7. Create tag
         id: step7
         run: |
-          BRANCH_NAME="${{ steps.step4.outputs.BRANCH_NAME }}"
-          BUILD_NUMBER="${{ steps.step5.outputs.BUILD_NUMBER }}"
-          USER_ENVIRONMENT="test"
+          BRANCH_NAME=${{ steps.step4.outputs.BRANCH_NAME }}
+          BUILD_NUMBER=${{ steps.step5.outputs.BUILD_NUMBER }}
+          USER_ENVIRONMENT=test
           
-          chmod +x .github/actions-scripts/create-tag.sh "$BRANCH_NAME" "$BUILD_NUMBER" "$USER_ENVIRONMENT"
+          .github/actions-scripts/create-tag.sh "$BRANCH_NAME" "$BUILD_NUMBER" "$USER_ENVIRONMENT"
 
       - name: 8. Increment versions
         id: step8
