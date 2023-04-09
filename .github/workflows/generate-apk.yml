@@ -54,15 +54,17 @@ jobs:
       - name: 4. Set params
         id: step4
         run: |
+          BRANCH_NAME=${GITHUB_REF#refs/heads/}
+          echo "BRANCH_NAME=$BRANCH_NAME"
           echo "BRANCH_NAME=${GITHUB_REF#refs/heads/}" >> $GITHUB_OUTPUT
+          
+          VERSION_NAME=$(./gradle doReadVersionName)
+          echo "VERSION_NAME=$VERSION_NAME"
           echo "VERSION_NAME=$(./gradle doReadVersionName)" >> $GITHUB_OUTPUT
+          
+          echo "USER_ENVIRONMENT=main"
           echo "USER_ENVIRONMENT=main" >> $GITHUB_OUTPUT
-
-#      - name: 5. Assemble APK
-#        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
-
-      - name: 6. Update feature toggles
-        run: |
+          
           FEATURE_TOGGLES=""
           use_app_flag_secure=${{ inputs.use_app_flag_secure }}
           enable_revelock_fraud_detection=${{ inputs.enable_revelock_fraud_detection }}
@@ -70,7 +72,16 @@ jobs:
              FEATURE_TOGGLES+="use_app_flag_secure;"
           if [ "$enable_revelock_fraud_detection" = true ]; then
              FEATURE_TOGGLES+="enable_revelock_fraud_detection;"
+          
+          echo "FEATURE_TOGGLES=$FEATURE_TOGGLES"
+          echo "FEATURE_TOGGLES=$FEATURE_TOGGLES" >> $GITHUB_OUTPUT
 
+#      - name: 5. Assemble APK
+#        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
+
+      - name: 6. Update feature toggles
+        run: |
+          FEATURE_TOGGLES="${{ steps.step4.outputs.FEATURE_TOGGLES }}"
           ./github/actions-scripts/update-feature-toggle.sh "$FEATURE_TOGGLES"
 
       - name: 7. Create tag
