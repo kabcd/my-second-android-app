@@ -42,7 +42,9 @@ def incrementBuildNumber() {
 
 def readVersionName() {
     def version = readVersion()
-    return "${version['major']}.${version['minor']}.${version['patch']}.${version['build']}"
+    def versionName = "${version['major']}.${version['minor']}.${version['patch']}.${version['build']}"
+    println versionName
+    return versionName
 }
 
 
