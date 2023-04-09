@@ -40,11 +40,10 @@ def incrementBuildNumber() {
     return build
 }
 
-def readVersionName() {
+task printVersionName {
     def version = readVersion()
     def versionName = "${version['major']}.${version['minor']}.${version['patch']}.${version['build']}"
     println versionName
-    return versionName
 }
 
 
@@ -52,11 +51,5 @@ task doBuildNumberIncrement {
     doLast {
         println "Incrementing build number..."
         incrementBuildNumber()
-    }
-}
-
-task doReadVersionName {
-    doLast {
-        readVersionName()
     }
 }
