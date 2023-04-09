@@ -12,7 +12,7 @@ on:
 
       feature_toggle:
         description: "Enable feature toggle"
-        example: "use_app_flag_secure;enable_revelock_fraud_detection"
+        default: "use_app_flag_secure;enable_revelock_fraud_detection"
 
       shield_toggle:
         type: choice
