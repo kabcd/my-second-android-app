@@ -66,17 +66,17 @@ jobs:
           echo "USER_ENVIRONMENT=$USER_ENVIRONMENT"
           echo "USER_ENVIRONMENT=$USER_ENVIRONMENT" >> $GITHUB_OUTPUT
           
-          FEATURE_TOGGLES=""
+          FEATURE_TOGGLES=()
           use_app_flag_secure="${{ inputs.use_app_flag_secure }}"
           enable_revelock_fraud_detection="${{ inputs.enable_revelock_fraud_detection }}"
           if [ "$use_app_flag_secure" == "true" ]
           then
-             FEATURE_TOGGLES+="use_app_flag_secure:"
+             FEATURE_TOGGLES[0]="use_app_flag_secure"
           fi
           
           if [ "$enable_revelock_fraud_detection" == "true" ] 
           then
-             FEATURE_TOGGLES+="enable_revelock_fraud_detection:"
+             FEATURE_TOGGLES[1]="enable_revelock_fraud_detection"
           fi
           
           echo "FEATURE_TOGGLES=$FEATURE_TOGGLES"
