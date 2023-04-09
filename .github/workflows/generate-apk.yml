@@ -50,7 +50,7 @@ jobs:
           git config user.name "Corina Cebuc"
           git config user.email "corina_cebuc@yahoo.com"
 
-      - name: 4. Set params
+      - name: 4. Retrieve branch name
         id: step4
         run: |
           BRANCH_NAME=${GITHUB_REF#refs/heads/}
