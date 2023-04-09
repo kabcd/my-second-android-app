@@ -71,12 +71,12 @@ jobs:
           enable_revelock_fraud_detection="${{ inputs.enable_revelock_fraud_detection }}"
           if [ "$use_app_flag_secure" == "true" ]
           then
-             FEATURE_TOGGLES+="use_app_flag_secure "
+             FEATURE_TOGGLES+="use_app_flag_secure;"
           fi
           
           if [ "$enable_revelock_fraud_detection" == "true" ] 
           then
-             FEATURE_TOGGLES+="enable_revelock_fraud_detection "
+             FEATURE_TOGGLES+="enable_revelock_fraud_detection"
           fi
           
           echo "FEATURE_TOGGLES=$FEATURE_TOGGLES"
@@ -84,7 +84,7 @@ jobs:
 
       - name: 6. Update feature toggles
         run: |
-          FEATURE_TOGGLES="${{ steps.step4.outputs.FEATURE_TOGGLES }}"
+          FEATURE_TOGGLES="use_app_flag_secure;enable_revelock_fraud_detection;"
           chmod +x ./github/actions-scripts/update-feature-toggle.sh "$FEATURE_TOGGLES"
 
       - name: 7. Create tag
