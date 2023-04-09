@@ -68,7 +68,7 @@ jobs:
         id: step6
         shell: bash
         run: |
-          FEATURE_TOGGLES=${{ inputs.feature_toggle }}
+          FEATURE_TOGGLES="${{ inputs.feature_toggle }}"
           chmod +x .github/actions-scripts/update-feature-toggle.sh
           .github/actions-scripts/update-feature-toggle.sh "$FEATURE_TOGGLES"
 
