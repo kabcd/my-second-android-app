@@ -53,6 +53,8 @@ task doBuildNumberIncrement {
     }
 }
 
-ext {
-    readVersionName = this.&readVersionName
+task doReadVersionName {
+    doLast {
+        readVersionName()
+    }
 }

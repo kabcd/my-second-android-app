@@ -51,10 +51,17 @@ jobs:
           git config user.name "Corina Cebuc"
           git config user.email "corina_cebuc@yahoo.com"
 
-      - name: 3. Assemble APK
+      - name: 4. Set params
+        id: step4
+        run: |
+          echo "BRANCH_NAME=${GITHUB_REF#refs/heads/}" >> $GITHUB_OUTPUT
+          echo "VERSION_NAME=$(./gradle doReadVersionName)" >> $GITHUB_OUTPUT
+          echo "BRANCH_NAME=main" >> $GITHUB_OUTPUT
+
+      - name: 5. Assemble APK
         run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
 
-      - name: 4. Update feature toggles
+      - name: 6. Update feature toggles
         run: |
           FEATURE_TOGGLES=""
           use_app_flag_secure = ${{ inputs.use_app_flag_secure }}"
@@ -64,22 +71,27 @@ jobs:
           if [ "$enable_revelock_fraud_detection" = true ]; then
              FEATURE_TOGGLES+=enable_revelock_fraud_detection
 
-        BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-        BUILD_NUMBER=
-        USER_ENVIRONMENT=${{ inputs.build_type }}
-        ./github/actions-scripts/update-feature-toggle.sh $BRANCH_NAME $FEATURE_TOGGLES $BUILD_NUMBER $USER_ENVIRONMENT
+        ./github/actions-scripts/update-feature-toggle.sh $FEATURE_TOGGLES
 
-      - name: 5. Increment versions
+      - name: 7. Create tag
+        run: |
+        BRANCH_NAME="${{ steps.step4.outputs.BRANCH_NAME }}"
+        BUILD_NUMBER="${{ steps.step4.outputs.BUILD_NUMBER }}"
+        USER_ENVIRONMENT=${{ steps.step4.outputs.BRANCH_NAME }}
+        
+        ./github/actions-scripts/create-tag.sh $BRANCH_NAME $BUILD_NUMBER $USER_ENVIRONMENT
+
+      - name: 8. Increment versions
         run: ./gradlew doBuildNumberIncrement
 
-      - name: 6. Commit versions changes
+      - name: 9. Commit versions changes
         run: |
-          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+          BRANCH_NAME="${{ steps.step4.outputs.BRANCH_NAME }}"
           git add -A
           git commit -am "update_build_number [ci-skip]"
           git push origin "$BRANCH_NAME" 
 
-      - name: 7. Upload artifacts
+      - name: 10. Upload artifacts
         uses: actions/upload-artifact@v3
         with:
           name: smart-token-artifacts
