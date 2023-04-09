@@ -58,8 +58,8 @@ jobs:
           echo "VERSION_NAME=$(./gradle doReadVersionName)" >> $GITHUB_OUTPUT
           echo "USER_ENVIRONMENT=main" >> $GITHUB_OUTPUT
 
-      - name: 5. Assemble APK
-        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
+#      - name: 5. Assemble APK
+#        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
 
       - name: 6. Update feature toggles
         run: |
