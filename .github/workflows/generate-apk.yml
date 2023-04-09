@@ -69,36 +69,144 @@ jobs:
         shell: bash
         run: |
           FEATURE_TOGGLES="${{ inputs.feature_toggle }}"
-          chmod +x .github/actions-scripts/update-feature-toggle.sh
-          .github/actions-scripts/update-feature-toggle.sh "$FEATURE_TOGGLES"
+          
+          configXmlPath="app/src/main/res/values/feature_toggle.xml"
+          
+          xmlContents=$(<${configXmlPath})
+          
+          featuresArray=($(echo "$FEATURE_TOGGLES" | tr ';' ' '))
+          for key in "${!featuresArray[@]}"; do
+            echo "$xmlContents" | perl -pe "s/\<bool name=\"${featuresArray[$key]}\">false/<bool name=\"${featuresArray[$key]}\">true/" >$configXmlPath
+            xmlContents=$(<${configXmlPath})
+          done
 
-      - name: 7. Create tag
+      - name: 7. Assemble APK
         id: step7
+        run: ./gradlew clean app:clean ${{ inputs.build_type }} --stacktrace
+
+      - name: 8. Create tag
+        id: step8
         shell: bash
         run: |
           BRANCH_NAME=${{ steps.step4.outputs.BRANCH_NAME }}
           BUILD_NUMBER=${{ steps.step5.outputs.BUILD_NUMBER }}
           USER_ENVIRONMENT=test
           
-          chmod +x .github/actions-scripts/create-tag.sh
-          .github/actions-scripts/create-tag.sh "$BRANCH_NAME" "$BUILD_NUMBER" "$USER_ENVIRONMENT"
+          CHANGES_COUNT=$(git status --porcelain | wc -l)
+          echo "CHANGES_COUNT=$CHANGES_COUNT"
+          
+          if [ "$CHANGES_COUNT" != 0 ]
+          then
+            git checkout -b "temp_branch"
+            git commit -am "update_feature_toggles"
+          fi
+          
+          tagName="v${BUILD_NUMBER}-${USER_ENVIRONMENT}"
+          git tag -a "$tagName" -m "Github - Build for v${tagName}"
+          git push origin "$tagName"
+          
+          if [ "$CHANGES_COUNT" != 0 ] 
+          then
+            git checkout "$BRANCH_NAME"
+            git branch -D "temp_branch"
+          fi
 
-      - name: 8. Increment versions
-        id: step8
+      - name: 9. Increment versions
+        id: step9
         run: ./gradlew doBuildNumberIncrement
 
-      - name: 9. Commit versions changes
-        id: step9
+      - name: 10. Commit versions changes
+        id: step10
         run: |
           BRANCH_NAME="${{ steps.step4.outputs.BRANCH_NAME }}"
           git add -A
           git commit -am "update_build_number [ci-skip]"
           git push origin "$BRANCH_NAME" 
 
-      - name: 10. Upload artifacts
-        id: step10
+      - name: 12. Set artifact path
+        id: step12
+        run: |
+          GRADLE_ASSEMBLE="${{ inputs.build_type }}"
+          BUILD_NUMBER=${{ steps.step5.outputs.BUILD_NUMBER }}
+          
+          apkFilePathPrefix="app/build/outputs/apk"
+          apkFilePathSuffix=""
+          apkFileName=""
+          mappingFilePath="app/build/outputs/mapping"
+          
+          if [ "$GRADLE_ASSEMBLE" == "assembleApiTestDebug" ]
+          then
+            apkFilePathSuffix="apiTest/debug"
+            apkFileName="NewSmartToken-apiTest-debug*.apk"
+            firebaseAppId=$FIREBASE_TEST_APP_ID
+          elif [ "$GRADLE_ASSEMBLE" == "assembleApiTestRelease" ]
+          then
+            apkFilePathSuffix="apiTest/release"
+            apkFileName="NewSmartToken-apiTest-release*.apk"
+            mappingFilePath="$mappingFilePath/apiTestRelease/mapping.txt"
+            firebaseAppId=$FIREBASE_TEST_APP_ID
+          elif [ "$GRADLE_ASSEMBLE" == "assemblePreLiveDebug" ]
+          then
+            apkFilePathSuffix="preLive/debug"
+            apkFileName="NewSmartToken-preLive-debug*.apk"
+            firebaseAppId=$FIREBASE_PRELIVE_APP_ID
+          elif [ "$GRADLE_ASSEMBLE" == "assemblePreLiveRelease" ]
+          then
+            apkFilePathSuffix="preLive/release"
+            apkFileName="NewSmartToken-preLive-release*.apk"
+            mappingFilePath="$mappingFilePath/preLiveRelease/mapping.txt"
+            firebaseAppId=$FIREBASE_PRELIVE_APP_ID
+          elif [ "$GRADLE_ASSEMBLE" == "assembleLiveRelease" ]
+          then
+            apkFilePathSuffix="live/release"
+            apkFileName="NewSmartToken-live-release*.apk"
+            mappingFilePath="$mappingFilePath/liveRelease/mapping.txt"
+            firebaseAppId=$FIREBASE_LIVE_APP_ID
+          elif [ "$GRADLE_ASSEMBLE" == "assembleLiveDebug" ]
+          then
+            apkFilePathSuffix="live/debug"
+            apkFileName="NewSmartToken-live-debug*.apk"
+            firebaseAppId=$FIREBASE_LIVE_APP_ID
+          fi
+          
+          apkFilePath="$apkFilePathPrefix/$apkFilePathSuffix/$apkFileName"
+          newApkFilePath="app/build/artifacts/NewSmartToken-test-${BUILD_NUMBER}.apk"
+          
+          newMappingFilePath="app/build/outputs/artifacrs/NewSmartToken-test-${BUILD_NUMBER}-mapping.txt"
+          
+          cp $apkFilePath "$newApkFilePath
+          cp $mappingFilePath $newMappingFilePath
+          
+          echo "FIREBASE_FILE_PATH=$apkFilePath" >> $GITHUB_OUTPUT
+          echo "FIREBASE_APP_ID=$firebaseAppId" >> $GITHUB_OUTPUT
+
+      - name: 11. Upload artifacts
+        id: step11
         uses: actions/upload-artifact@v3
         with:
           name: smart-token-artifacts
           path: app/build/outputs/
 
+      - name: 13. Distribute artifact
+        id: step13
+        run: |
+          BRANCH_NAME="${{ steps.step4.outputs.BRANCH_NAME }}"
+          GRADLE_ASSEMBLE="${{ inputs.build_type }}"
+          ARTIFACT_PATH=${{ steps.step12.outputs.FIREBASE_FILE_PATH }}
+          FIREBASE_APP_ID=${{ steps.step12.outputs.FIREBASE_APP_ID }}
+          MESSAGE=$(git log --format='\n -> %B' -n 5)
+
+          echo "Branch: $BRANCH_NAME" | tee - a releaseNotes.txt
+          echo "---"
+          echo "Assemble: $GRADLE_ASSEMBLE" | tee -a releaseNotes.txt
+          echo "---" | tee -a releaseNotes.txt
+          echo "Git log:" | tee -a releaseNotes.txt
+          echo "$MESSAGE" | tee -a releaseNotes.txt
+          echo "---" | tee -a releaseNotes.txt
+          
+          firebase appdistribution:distribute "$ARTIFACT_PATH" \
+          --app "$FIREBASE_APP_ID" \
+          --release-notes-file "releaseNotes.txt" \
+          --groups "newsmarttoken-android-testers"
+          
+      
