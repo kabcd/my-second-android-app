@@ -109,9 +109,9 @@ jobs:
           apkFilePath="$apkFilePathPrefix/$apkFilePathSuffix/$apkFileName"
           newApkFilePath="app/build/artifacts/NewSmartToken-test-${BUILD_NUMBER}.apk"
           
-          newMappingFilePath="app/build/outputs/artifacrs/NewSmartToken-test-${BUILD_NUMBER}-mapping.txt"
+          newMappingFilePath="app/build/outputs/artifacts/NewSmartToken-test-${BUILD_NUMBER}-mapping.txt"
           
-          cp $apkFilePath "$newApkFilePath
+          cp $apkFilePath $newApkFilePath
           cp $mappingFilePath $newMappingFilePath
           
           echo "FIREBASE_FILE_PATH=$apkFilePath" >> $GITHUB_OUTPUT
