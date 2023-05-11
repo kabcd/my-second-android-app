@@ -35,6 +35,10 @@ jobs:
       BRANCH_NAME: ${{steps.step4.outputs.BRANCH_NAME}}
       BUILD_NUMBER: ${{steps.step5.outputs.BUILD_NUMBER}}
     steps:
+      - name: 2. Checkout code
+        id: step2
+        uses: actions/checkout@v3
+
       - name: 4. Retrieve branch name
         id: step4
         run: |
