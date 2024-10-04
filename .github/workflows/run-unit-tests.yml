@@ -88,5 +88,5 @@ jobs:
           ENV_MODULES=${{ toJSON(env.PI_LE_MODULES) }}
           echo "ENV_MODULES=$ENV_MODULES"
           
-          MODULE_LIST=($(echo ${ENV_MODULES//\\n/}))
+          MODULE_LIST=$(echo ${ENV_MODULES//\\n/})
           echo "MODULE_LIST=$MODULE_LIST"
