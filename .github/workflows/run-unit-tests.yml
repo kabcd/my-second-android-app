@@ -117,14 +117,11 @@ jobs:
     name: Run tests
     runs-on: ubuntu-latest
     needs: run_tests1
-    strategy:
-      matrix:
-        module_name: ${{ fromJSON(needs.define-matrix.outputs.modules) }}
 
     steps:
       - name: Print inputs
         env:
-          MODULE_NAME: ${{ matrix.module_name }}
+          MODULE_NAME: ${{ fromJSON(needs.define-matrix.outputs.modules) }}
         run: |
           echo "MODULE_NAME=$MODULE_NAME"
 
