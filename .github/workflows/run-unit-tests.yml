@@ -91,14 +91,19 @@ jobs:
           MODULE_LIST=$(echo ${ENV_MODULES//\\n/})
           echo "MODULE_LIST=$MODULE_LIST"
 
+          COUNT=0
+          for MODULE in ${DEFAULT_PI_MODULES[@]}
+          do
+             COUNT+=1
+          done
+          echo "COUNT=$COUNT"
+                    
           GR_TYPE="["
-          TOTAL_LENGTH=${#DEFAULT_PI_MODULES[@]}
-          echo "TOTAL_LENGTH=$TOTAL_LENGTH"
           for i in ${!DEFAULT_PI_MODULES[@]}
           do
              MODULE=${DEFAULT_PI_MODULES[$i]}
              GR_TYPE+=\"{$MODULE}\"
-             if [ "$i" < TOTAL_LENGTH - 1 ]
+             if [ "$i" < $COUNT - 1 ]
              then
                 GR_TYPE+=","
              fi
