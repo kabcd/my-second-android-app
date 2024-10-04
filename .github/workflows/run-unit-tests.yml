@@ -74,3 +74,9 @@ jobs:
           done
           
           echo "GRADLE_TYPE=$GRADLE_TYPE"
+
+          ENV_MODULES=${{ toJSON(env.DEFAULT_MODULES) }}
+          echo "ENV_MODULES=$ENV_MODULES"
+          
+          MODULE_LIST=($(echo ${ENV_MODULES//\\n/}))
+          echo "MODULE_LIST=$MODULE_LIST"
