@@ -5,32 +5,32 @@ on:
 
 env:
   PI_MODULES: |
-    - cards
+    cards
   DEFAULT_PI_MODULES: |
-    - cards-limits
-    - cards-physical-details
-    - consumption
-    - disputed-card-transactions
-    - flexicredit
-    - income-from-interests
-    - spending-categorization
+    cards-limits
+    cards-physical-details
+    consumption
+    disputed-card-transactions
+    flexicredit
+    income-from-interests
+    spending-categorization
   LE_MODULES: |
-    - direct-debit
-    - kyc
+    direct-debit
+    kyc
   DEFAULT_LE_MODULES: |
-    - additional-services-debit-instruments
-    - cards-delete
-    - cards-issues
-    - cards-replace
-    - company
-    - packages
-    - request-pos
-    - shop
-    - transaction-limits
-    - user-permissions
+    additional-services-debit-instruments
+    cards-delete
+    cards-issues
+    cards-replace
+    company
+    packages
+    request-pos
+    shop
+    transaction-limits
+    user-permissions
   DEFAULT_MODULES: |
-    - inbox
-    - pdf-document-viewer
+    inbox
+    pdf-document-viewer
 
 jobs:
   run_tests:
