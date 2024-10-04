@@ -103,5 +103,5 @@ jobs:
 
           echo "GR_TYPE=$GR_TYPE"
           
-          ENV_MODULES=${{ toJSON($GR_TYPE) }}
+          ENV_MODULES=${{ toJSON(GR_TYPE) }}
           echo "ENV_MODULES=$ENV_MODULES"
