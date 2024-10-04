@@ -84,4 +84,3 @@ jobs:
           done
           
           echo "GRADLE_TYPE=$GRADLE_TYPE"
-
