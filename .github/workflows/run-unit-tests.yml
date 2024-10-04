@@ -31,6 +31,16 @@ env:
   DEFAULT_MODULES: |
     inbox
     pdf-document-viewer
+  PI_LE_MODULES: |
+    [
+      "cards", 
+      "dashboard",
+      "direct-debit",
+      "kyc",
+      "payments",
+      "user-profile",
+      "wallet-activation"
+    ]
 
 jobs:
   run_tests:
@@ -75,7 +85,7 @@ jobs:
           
           echo "GRADLE_TYPE=$GRADLE_TYPE"
 
-          ENV_MODULES=${{ toJSON(env.DEFAULT_MODULES) }}
+          ENV_MODULES=${{ toJSON(env.PI_LE_MODULES) }}
           echo "ENV_MODULES=$ENV_MODULES"
           
           MODULE_LIST=($(echo ${ENV_MODULES//\\n/}))
