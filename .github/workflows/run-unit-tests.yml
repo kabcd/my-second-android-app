@@ -92,9 +92,15 @@ jobs:
           echo "MODULE_LIST=$MODULE_LIST"
 
           GR_TYPE="["
-          for MODULE in ${DEFAULT_PI_MODULES[@]}
+          TOTAL_LENGTH=${#DEFAULT_PI_MODULES[@]}
+          echo "TOTAL_LENGTH=$TOTAL_LENGTH"
+          for i in ${!DEFAULT_PI_MODULES[@]}
           do
-             GR_TYPE+=\"{$MODULE/%,/}\"
+             GR_TYPE+=\"{$MODULE}\"
+             if [ "$i" < TOTAL_LENGTH - 1 ]
+             then
+                GR_TYPE+=","
+             fi
           done
           GR_TYPE+="]"
           echo "GR_TYPE=$GR_TYPE"
