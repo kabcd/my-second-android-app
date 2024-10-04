@@ -102,7 +102,7 @@ jobs:
           for i in ${!DEFAULT_PI_MODULES[@]}
           do
              MODULE=${DEFAULT_PI_MODULES[$i]}
-             GR_TYPE+=\"{$MODULE}\"
+             GR_TYPE+=\"$MODULE\"
              if [ "$i" < $COUNT - 1 ]
              then
                 GR_TYPE+=","
