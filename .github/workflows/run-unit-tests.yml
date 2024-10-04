@@ -94,7 +94,8 @@ jobs:
           GR_TYPE="["
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
-             GR_TYPE+="$MODULE, "
+             GR_TYPE+='"$MODULE"'
+             GR_TYPE+=","
           done
           GR_TYPE+="]"
           echo "GR_TYPE=$GR_TYPE"
