@@ -1,1 +1,87 @@
+name: (PI & LE) Run Unit tests By Comment Type With Gradle
+
+on:
+  workflow_dispatch: { }
+
+env:
+  PI_MODULES: |
+    (
+      "cards"
+    )
+  DEFAULT_PI_MODULES: |
+    (
+      "cards-limits"
+      "cards-physical-details"
+      "consumption"
+      "disputed-card-transactions"
+      "flexicredit"
+      "income-from-interests"
+      "spending-categorization"
+    )
+  LE_MODULES: |
+    (
+      "direct-debit"
+      "kyc"
+    )
+  DEFAULT_LE_MODULES: |
+    (
+      "additional-services-debit-instruments"
+      "cards-delete"
+      "cards-issues"
+      "cards-replace"
+      "company"
+      "packages"
+      "request-pos"
+      "shop"
+      "transaction-limits"
+      "user-permissions"
+    )
+  DEFAULT_MODULES: |
+    (
+      "inbox"
+      "pdf-document-viewer"
+    )
+
+jobs:
+  run_tests:
+    runs-on: rbro-android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Run unit tests
+        run: |
+          
+          UNIT_TESTS_TASK="testDebugUnitTest"
+          UNIT_TESTS_PI_TASK="testPiDebugUnitTest"
+          UNIT_TESTS_LE_TASK="testLeDebugUnitTest"
+          GRADLE_TYPE="$UNIT_TESTS_PI_TASK $UNIT_TESTS_LE_TASK"
+          
+          for MODULE in ${DEFAULT_MODULES[@]}
+          do
+             GRADLE_TYPE+=" mobrix:$MODULE:$UNIT_TESTS_TASK"
+          done
+          
+          for MODULE in ${DEFAULT_PI_MODULES[@]}
+          do
+             GRADLE_TYPE+=" mobrix:$MODULE:$UNIT_TESTS_TASK"
+          done          
+          
+          for MODULE in ${PI_MODULES[@]}
+          do
+             GRADLE_TYPE+=" mobrix:$MODULE:$UNIT_TESTS_PI_TASK"
+          done
+          
+          for MODULE in ${DEFAULT_LE_MODULES[@]}
+          do
+             GRADLE_TYPE+=" mobrix:$MODULE:$UNIT_TESTS_TASK"
+          done          
+          
+          for MODULE in ${LE_MODULES[@]}
+          do
+             GRADLE_TYPE+=" mobrix:$MODULE:$UNIT_TESTS_LE_TASK"
+          done
+          
+          echo "GRADLE_TYPE=$GRADLE_TYPE"
 
