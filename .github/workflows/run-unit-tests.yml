@@ -94,7 +94,7 @@ jobs:
           COUNT=0
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
-             COUNT+=1
+             COUNT=$((COUNT+1))
           done
           echo "COUNT=$COUNT"
                     
