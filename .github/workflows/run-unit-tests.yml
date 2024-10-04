@@ -44,7 +44,7 @@ env:
 
 jobs:
   run_tests:
-    runs-on: rbro-android
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
