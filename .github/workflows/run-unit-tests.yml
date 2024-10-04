@@ -114,7 +114,7 @@ jobs:
     needs: run_tests1
     strategy:
       matrix:
-        module_name: ${{ fromJSON(needs.define-matrix.outputs.modules) }}
+        module_name: ${{ needs.define-matrix.outputs.modules }}
 
     steps:
       - name: Print inputs
