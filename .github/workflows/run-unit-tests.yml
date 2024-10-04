@@ -111,9 +111,11 @@ jobs:
     name: Run tests
     runs-on: ubuntu-latest
     needs: run_tests1
+    env:
+      ENV_MODULES: ${{ needs.define-matrix.outputs.modules }}
     strategy:
       matrix:
-        module_name: ${{ fromJSON(needs.define-matrix.outputs.modules) }}
+        module_name: ${{ fromJSON(ENV_MODULES) }}
 
     steps:
       - name: Print inputs
