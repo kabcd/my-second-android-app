@@ -99,15 +99,12 @@ jobs:
           echo "COUNT=$COUNT"
                     
           GR_TYPE="["
-          INDEX=0
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
              GR_TYPE+=\"$MODULE\"
-             INDEX=$((INDEX+1))
-             if [[ "$INDEX" -lt "$COUNT" - 1 ]]
-             then
-                GR_TYPE+=","
-             fi
+             GR_TYPE+=","
           done
+          GR_TYPE=${GR_TYPE::-1}
           GR_TYPE+="]"
+
           echo "GR_TYPE=$GR_TYPE"
