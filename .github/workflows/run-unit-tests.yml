@@ -110,9 +110,8 @@ jobs:
       - name: Set outputs
         run: |
           ENV_MODULES=${{ toJSON(env.E_MODULES) }}
-          MODULE_LIST=$(echo ${ENV_MODULES//\\n/})
-          echo "MODULE_LIST=$MODULE_LIST"
-          echo "modules=$MODULE_LIST" >> $GITHUB_OUTPUT
+          echo "ENV_MODULES=$ENV_MODULES"
+          echo "modules=$ENV_MODULES" >> $GITHUB_OUTPUT
 
   run_tests2:
     name: Run tests
