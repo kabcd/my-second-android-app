@@ -105,9 +105,12 @@ jobs:
           GR_TYPE+="]"
 
           echo "GR_TYPE=$GR_TYPE"
+
+          ENV_MODULES=${{ toJSON(GR_TYPE) }}
+          MODULE_LIST=$(echo ${ENV_MODULES//\\n/})
           
-          echo "GR_TYPE=$GR_TYPE"
-          echo "modules=$GR_TYPE" >> $GITHUB_OUTPUT
+          echo "MODULE_LIST=$MODULE_LIST"
+          echo "modules=$MODULE_LIST" >> $GITHUB_OUTPUT
 
   run_tests2:
     name: Run tests
