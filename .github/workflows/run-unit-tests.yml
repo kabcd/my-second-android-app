@@ -96,6 +96,7 @@ jobs:
           echo "TOTAL_LENGTH=$TOTAL_LENGTH"
           for i in ${!DEFAULT_PI_MODULES[@]}
           do
+             MODULE=${DEFAULT_PI_MODULES[$i]}
              GR_TYPE+=\"{$MODULE}\"
              if [ "$i" < TOTAL_LENGTH - 1 ]
              then
