@@ -90,3 +90,11 @@ jobs:
           
           MODULE_LIST=$(echo ${ENV_MODULES//\\n/})
           echo "MODULE_LIST=$MODULE_LIST"
+
+          GR_TYPE="["
+          for MODULE in ${DEFAULT_PI_MODULES[@]}
+          do
+             GR_TYPE+="$MODULE, "
+          done
+          GR_TYPE+="]"
+          echo "GR_TYPE=$GR_TYPE"
