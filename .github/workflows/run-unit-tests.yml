@@ -4,8 +4,8 @@ on:
   workflow_dispatch: { }
 
 env:
-  PI_MODULES: 
-   - cards
+  PI_MODULES: |
+    cards
   DEFAULT_PI_MODULES: |
     cards-limits
     cards-physical-details
@@ -15,8 +15,8 @@ env:
     income-from-interests
     spending-categorization
   LE_MODULES: |
-   - direct-debit
-   - kyc
+    direct-debit
+    kyc
   DEFAULT_LE_MODULES: |
     additional-services-debit-instruments
     cards-delete
