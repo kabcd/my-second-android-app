@@ -106,7 +106,7 @@ jobs:
 
           echo "GR_TYPE=$GR_TYPE"
           
-          echo 'module=$GR_TYPE' >> "$GITHUB_OUTPUT"
+          echo 'module=["red", "green", "blue"]' >> "$GITHUB_OUTPUT"
 
   run_tests2:
     name: Run tests
