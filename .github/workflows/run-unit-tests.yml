@@ -98,7 +98,7 @@ jobs:
           GR_TYPE="["
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
-             GR_TYPE+="$MODULE"
+             GR_TYPE+=\"$MODULE\"
              GR_TYPE+=","
           done
           GR_TYPE=${GR_TYPE::-1}
@@ -106,7 +106,7 @@ jobs:
 
           echo "GR_TYPE=$GR_TYPE"
           
-          echo "modules=$GR_TYPE" >> $GITHUB_OUTPUT
+          echo 'module=$GR_TYPE' >> "$GITHUB_OUTPUT"
 
   run_tests2:
     name: Run tests
@@ -114,7 +114,7 @@ jobs:
     needs: run_tests1
     strategy:
       matrix:
-        module_name: ${{ needs.define-matrix.outputs.modules }}
+        module_name: ${{ fromJSON(needs.define-matrix.outputs.modules) }}
 
     steps:
       - name: Print inputs
