@@ -104,7 +104,7 @@ jobs:
           do
              GR_TYPE+=\"$MODULE\"
              INDEX=$((INDEX+1))
-             if [ $INDEX -lt $COUNT - 1 ]
+             if [[ "$INDEX" -lt "$COUNT" - 1 ]]
              then
                 GR_TYPE+=","
              fi
