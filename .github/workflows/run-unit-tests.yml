@@ -99,7 +99,9 @@ jobs:
           GR_TYPE=""
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
+             GR_TYPE+="\"
              GR_TYPE+=\"$MODULE\"
+             GR_TYPE="\"
              GR_TYPE+=", "
           done
           GR_TYPE=${GR_TYPE::-2}
@@ -107,9 +109,7 @@ jobs:
 
           echo "GR_TYPE=$GR_TYPE"
 
-          ENV_MODULES=${{ toJSON(GR_TYPE) }}
-          echo "ENV_MODULES=$ENV_MODULES"
-          echo "modules=$ENV_MODULES" >> $GITHUB_OUTPUT
+          echo "modules=$GR_TYPE" >> $GITHUB_OUTPUT
 
   run_tests2:
     name: Run tests
