@@ -121,7 +121,7 @@ jobs:
     steps:
       - name: Print inputs
         env:
-          MODULE_NAME: ${{ fromJSON(needs.define-matrix.outputs.modules) }}
+          MODULE_NAME: ${{ fromJSON(needs.run_tests1.outputs.modules) }}
         run: |
           echo "MODULE_NAME=$MODULE_NAME"
 
