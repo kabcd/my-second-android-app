@@ -99,9 +99,9 @@ jobs:
           GR_TYPE=""
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
-             GR_TYPE+="\"
+             GR_TYPE+="\\"
              GR_TYPE+=\"$MODULE\"
-             GR_TYPE+="\"
+             GR_TYPE+="\\"
              GR_TYPE+=", "
           done
           GR_TYPE=${GR_TYPE::-2}
