@@ -100,13 +100,14 @@ jobs:
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
              GR_TYPE+=\"$MODULE\"
-             GR_TYPE+=","
+             GR_TYPE+=", "
           done
-          GR_TYPE=${GR_TYPE::-1}
+          GR_TYPE=${GR_TYPE::-2}
+          GR_TYPE="[$GR_TYPE]"
 
           echo "GR_TYPE=$GR_TYPE"
 
-          echo 'modules=["cards-limits","cards-physical-details","consumption","disputed-card-transactions","flexicredit","income-from-interests","spending-categorization"]' >> $GITHUB_OUTPUT
+          echo 'modules=["cards-limits", "cards-physical-details", "consumption", "disputed-card-transactions", "flexicredit", "income-from-interests", "spending-categorization"]' >> "$GITHUB_OUTPUT"
           
   run_tests2:
     name: Run tests
