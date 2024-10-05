@@ -107,7 +107,7 @@ jobs:
 
           echo "GR_TYPE=$GR_TYPE"
 
-          echo 'modules=["cards-limits", "cards-physical-details", "consumption", "disputed-card-transactions", "flexicredit", "income-from-interests", "spending-categorization"]' >> "$GITHUB_OUTPUT"
+          echo "modules=[\"cards-limits\", \"cards-physical-details\", \"consumption\", \"disputed-card-transactions\", \"flexicredit\", \"income-from-interests\", \"spending-categorization\"]" >> $GITHUB_OUTPUT
           
   run_tests2:
     name: Run tests
