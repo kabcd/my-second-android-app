@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
-      modules: ${{ steps.step-define-modules.outputs.modules }}
+      modules: ${{ steps.step1.outputs.modules }}
 
     steps:
       - name: Checkout repository
@@ -108,6 +108,7 @@ jobs:
           
           echo "E_MODULES=$GR_TYPE" >> "$GITHUB_ENV"
       - name: Set outputs
+        id: step1
         run: |
           ENV_MODULES=${{ toJSON(env.E_MODULES) }}
           echo "ENV_MODULES=$ENV_MODULES"
