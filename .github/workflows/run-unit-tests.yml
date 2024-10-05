@@ -101,7 +101,7 @@ jobs:
           do
              GR_TYPE+="\"
              GR_TYPE+=\"$MODULE\"
-             GR_TYPE="\"
+             GR_TYPE+="\"
              GR_TYPE+=", "
           done
           GR_TYPE=${GR_TYPE::-2}
