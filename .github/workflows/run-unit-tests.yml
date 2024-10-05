@@ -54,6 +54,7 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Run unit tests
+        id: step1
         run: |
           
           UNIT_TESTS_TASK="testDebugUnitTest"
@@ -106,13 +107,7 @@ jobs:
 
           echo "GR_TYPE=$GR_TYPE"
           
-          echo "E_MODULES=$GR_TYPE" >> "$GITHUB_ENV"
-      - name: Set outputs
-        id: step1
-        run: |
-          ENV_MODULES=${{ toJSON(env.E_MODULES) }}
-          echo "ENV_MODULES=$ENV_MODULES"
-          echo 'modules=$ENV_MODULES' >> $GITHUB_OUTPUT
+          echo "modules=$GR_TYPE" >> $GITHUB_OUTPUT
 
   run_tests2:
     name: Run tests
