@@ -100,14 +100,13 @@ jobs:
           for MODULE in ${DEFAULT_PI_MODULES[@]}
           do
              GR_TYPE+=\"$MODULE\"
-             GR_TYPE+=", "
+             GR_TYPE+=","
           done
-          GR_TYPE=${GR_TYPE::-2}
-          GR_TYPE="[$GR_TYPE]"
+          GR_TYPE=${GR_TYPE::-1}
 
           echo "GR_TYPE=$GR_TYPE"
 
-          echo'modules=$GR_TYPE' >> $GITHUB_OUTPUT
+          echo'modules=[$GR_TYPE]' >> $GITHUB_OUTPUT
 
   run_tests2:
     name: Run tests
