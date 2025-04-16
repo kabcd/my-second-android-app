@@ -84,7 +84,7 @@ jobs:
 
   analyze_code_on_pi:
     name: Analyze Code Quality on PI
-    if: ${{ needs.analyze_code.outputs.ANALYSE_PI }} == 1 || ${{ needs.analyze_code.outputs.ANALYSE_PI_AND_LE }} == 1
+    if: ${{ needs.analyze_code.outputs.ANALYSE_PI }} -eq 1
     runs-on: ubuntu-latest
     needs:
       - analyze_code
@@ -99,7 +99,7 @@ jobs:
 
   analyze_code_on_le:
     name: Analyze Code Quality on LE
-    if: ${{ needs.analyze_code.outputs.ANALYSE_LE }} == 1 || ${{ needs.analyze_code.outputs.ANALYSE_PI_AND_LE }} == 1
+    if: ${{ needs.analyze_code.outputs.ANALYSE_LE }} == '1'
     runs-on: ubuntu-latest
 
     needs:
