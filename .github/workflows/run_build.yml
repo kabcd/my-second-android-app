@@ -1,1 +1,16 @@
+name: Run build
+
+on:
+  workflow_dispatch: { }
+
+jobs:
+  analyze:
+    name: Run build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exit
+        run: |
+          exit 1
+    
+
 
