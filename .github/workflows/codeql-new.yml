@@ -22,17 +22,13 @@ jobs:
       - name: 1. Checkout repository
         uses: actions/checkout@v3
 
-      - name: 2. Clean repository
-        run: |
-          ./gradlew clean app:clean
-
       - name: 3. Get flavor (Only for push event)
         id: step-get-flavor-push
         if: ${{ github.event_name == 'push' }}
         uses: actions/github-script@v6
         with:
           script: |
-            const prs = github.rest.repos.listPullRequestsAssociatedWithCommit({
+            const prs = await github.rest.repos.listPullRequestsAssociatedWithCommit({
               owner: context.repo.owner,
               repo: context.repo.repo,
               commit_sha: context.sha
@@ -97,10 +93,6 @@ jobs:
       - name: 1. Checkout repository
         uses: actions/checkout@v3
 
-      - name: 2. Clean repository
-        run: |
-          ./gradlew clean app:clean
-
       - name: 4. Build PI
         run: |
           ./gradlew assembleDebug
@@ -117,10 +109,6 @@ jobs:
     steps:
       - name: 1. Checkout repository
         uses: actions/checkout@v3
-
-      - name: 2. Clean repository
-        run: |
-          ./gradlew clean app:clean
 
       - name: 4. Build LE
         run: |
