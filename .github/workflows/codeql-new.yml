@@ -84,12 +84,22 @@ jobs:
 
   analyze_code_on_pi:
     name: Analyze Code Quality on PI
-    if: ${{ needs.analyze_code.outputs.output_ANALYSE_PI == '1' || needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE == '1' }}
+    if: always()
     runs-on: ubuntu-latest
     needs:
       - analyze_code
 
     steps:
+      - name: 0.Check conditions
+        run: |
+          shouldRunUnitTestsOnPi="${{ needs.analyze_code.outputs.output_ANALYSE_PI }}"
+          shouldRunUnitTestsOnPiAndLe="${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
+          
+          if [[ "$shouldRunUnitTestsOnPiAndLe" -eq 0 && "$shouldRunUnitTestsOnPi" -eq 0 ]]
+          then
+             exit 1
+          fi
+        
       - name: 1. Checkout repository
         uses: actions/checkout@v3
 
@@ -101,7 +111,7 @@ jobs:
 
   analyze_code_on_le:
     name: Analyze Code Quality on LE
-    if: ${{ needs.analyze_code.result == 'success' && needs.analyze_code.outputs.output_ANALYSE_LE == '1' || needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE == '1' }}
+    if: always()
     runs-on: ubuntu-latest
 
     needs:
@@ -109,6 +119,16 @@ jobs:
       - analyze_code_on_pi
 
     steps:
+      - name: 0.Check conditions
+        run: |
+          shouldRunUnitTestsOnLe="${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
+          shouldRunUnitTestsOnPiAndLe="${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
+          
+          if [[ "$shouldRunUnitTestsOnPiAndLe" -eq 0 && "$shouldRunUnitTestsOnLe" -eq 0 ]]
+          then
+             exit 1
+          fi
+
       - name: 1. Checkout repository
         uses: actions/checkout@v3
 
