@@ -95,7 +95,7 @@ jobs:
 
       - name: 4. Build PI
         run: |
-          echo "${{ needs.analyze_code.outputs.ANALYSE_PI }}"
+          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.ANALYSE_PI }}"
           echo "Build PI"
 
   analyze_code_on_le:
@@ -113,5 +113,5 @@ jobs:
 
       - name: 4. Build LE
         run: |
-          echo "${{ needs.analyze_code.outputs.ANALYSE_LE }}"
+          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.ANALYSE_LE }}"
           echo "Build LE"
