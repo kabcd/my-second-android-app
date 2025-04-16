@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main ]
+    branches: [ release/* ]
     types: [ opened, synchronize, reopened ]
 
 jobs:
@@ -89,7 +89,7 @@ jobs:
     needs:
       - analyze_code
 
-    steps:
+    steps:        
       - name: 1. Checkout repository
         uses: actions/checkout@v3
 
@@ -101,7 +101,7 @@ jobs:
 
   analyze_code_on_le:
     name: Analyze Code Quality on LE
-    if: always() && ${{ needs.analyze_code.outputs.output_ANALYSE_LE == '1' || needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE == '1' }}
+    if: ${{ always() && needs.analyze_code.outputs.output_ANALYSE_LE == '1' || needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE == '1' }}
     runs-on: ubuntu-latest
 
     needs:
@@ -114,6 +114,6 @@ jobs:
 
       - name: 4. Build LE
         run: |
-          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
+          echo "ANALYSE_LE=${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
           echo "ANALYSE_PI_AND_LE=${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
           echo "Build LE"
