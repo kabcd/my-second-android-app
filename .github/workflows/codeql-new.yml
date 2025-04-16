@@ -84,7 +84,7 @@ jobs:
 
   analyze_code_on_pi:
     name: Analyze Code Quality on PI
-    if: ${{ needs.analyze_code.outputs.ANALYSE_PI }} -eq 1
+    if: ${{ needs.analyze_code.outputs.output_ANALYSE_PI }} == 1 || || ${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }} == 1
     runs-on: ubuntu-latest
     needs:
       - analyze_code
@@ -95,12 +95,13 @@ jobs:
 
       - name: 4. Build PI
         run: |
-          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.ANALYSE_PI }}"
+          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.output_ANALYSE_PI }}"
+          echo "ANALYSE_PI_AND_LE=${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
           echo "Build PI"
 
   analyze_code_on_le:
     name: Analyze Code Quality on LE
-    if: ${{ needs.analyze_code.outputs.ANALYSE_LE }} == '1'
+    if: ${{ needs.analyze_code.outputs.output_ANALYSE_LE }} == '1' || ${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }} == '1'
     runs-on: ubuntu-latest
 
     needs:
@@ -113,5 +114,6 @@ jobs:
 
       - name: 4. Build LE
         run: |
-          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.ANALYSE_LE }}"
+          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
+          echo "ANALYSE_PI_AND_LE=${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
           echo "Build LE"
