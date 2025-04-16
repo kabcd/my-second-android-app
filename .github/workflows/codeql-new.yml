@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ release ]
+    branches: [ release/* ]
     types: [ opened, synchronize, reopened ]
 
 jobs:
