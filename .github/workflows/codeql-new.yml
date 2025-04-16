@@ -2,8 +2,8 @@ name: (PI & LE) Analyze Code Quality for SmartMobile with CodeQL
 
 on:
   workflow_dispatch: { }
-  push:
-    branches: [ main ]
+  # push:
+  #   branches: [ main ]
   pull_request:
     branches: [ release/* ]
     types: [ opened, synchronize, reopened ]
@@ -109,22 +109,11 @@ jobs:
       - analyze_code_on_pi
 
     steps:
-      - name: 0.Check conditions
-        run: |
-          shouldRunUnitTestsOnLe="${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
-          shouldRunUnitTestsOnPiAndLe="${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
-          
-          if [[ "$shouldRunUnitTestsOnPiAndLe" -eq 0 && "$shouldRunUnitTestsOnLe" -eq 0 ]]
-          then
-             exit 0
-          fi
-
       - name: 1. Checkout repository
         uses: actions/checkout@v3
 
       - name: 4. Build LE
         run: |
-          echo "ANALYSE_PI=${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
+          echo "ANALYSE_LE=${{ needs.analyze_code.outputs.output_ANALYSE_LE }}"
           echo "ANALYSE_PI_AND_LE=${{ needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE }}"
-          echo "ANALYSE=${{ needs.analyze_code.outputs.output_ANALYSE_LE == '1' || needs.analyze_code.outputs.output_ANALYSE_PI_AND_LE == '1' }}"
           echo "Build LE"
