@@ -1,0 +1,69 @@
+name: CI for Changed Modules Only
+
+on:
+  pull_request:
+    paths:
+      - '**/*.kt'
+      - '**/*.java'
+      - '**/*.xml'
+      - '**/build.gradle*'
+      - 'settings.gradle*'
+
+jobs:
+  detect-changed-modules:
+    runs-on: ubuntu-latest
+    outputs:
+      modules: ${{ steps.changed.outputs.modules }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Get list of changed files
+        id: changed
+        run: |
+          echo "Checking changed modules..."
+          # Get changed files compared to base branch
+          changed_files=$(git diff --name-only origin/${{ github.base_ref }})
+
+          echo "Changed files:"
+          echo "$changed_files"
+
+          declare -A changed_modules=()
+
+          # Check each changed file and extract top-level dir if it's a known module
+          while read -r file; do
+            dir=$(echo "$file" | cut -d '/' -f1)
+            # You can customize the prefix check (e.g., feature-, core, etc.)
+            if [[ -d "$dir" && ( "$dir" == feature-* || "$dir" == core || "$dir" == app ) ]]; then
+              changed_modules["$dir"]=1
+            fi
+          done <<< "$changed_files"
+
+          # Build JSON array from keys
+          module_list=("${!changed_modules[@]}")
+          echo "Changed modules: ${module_list[*]}"
+
+          json=$(printf '%s\n' "${module_list[@]}" | jq -R . | jq -s .)
+          echo "modules=$json" >> $GITHUB_OUTPUT
+
+  per-module-task:
+    needs: detect-changed-modules
+    runs-on: ubuntu-latest
+    if: ${{ fromJson(needs.detect-changed-modules.outputs.modules) != '[]' }}
+    strategy:
+      matrix:
+        module: ${{ fromJson(needs.detect-changed-modules.outputs.modules) }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build changed module
+        run: ./gradlew ${{ matrix.module }}:assembleDebug
