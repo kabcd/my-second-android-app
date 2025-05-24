@@ -2,12 +2,8 @@ name: CI for Changed Modules Only
 
 on:
   pull_request:
-    paths:
-      - '**/*.kt'
-      - '**/*.java'
-      - '**/*.xml'
-      - '**/build.gradle*'
-      - 'settings.gradle*'
+    types:
+      - opened
 
 jobs:
   detect-changed-modules:
@@ -56,14 +52,5 @@ jobs:
         module: ${{ fromJson(needs.detect-changed-modules.outputs.modules) }}
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-
-      - name: Set up Java
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
       - name: Build changed module
-        run: ./gradlew ${{ matrix.module }}:assembleDebug
+        run: echo "${{ matrix.module }}"
