@@ -27,14 +27,16 @@ jobs:
 
           declare -A changed_modules=()
 
-          # Check each changed file and extract top-level dir if it's a known module
+	        # Loop over changed files
           while read -r file; do
+            # Extract the top-level directory (module)
             dir=$(echo "$file" | cut -d '/' -f1)
-            # You can customize the prefix check (e.g., feature-, core, etc.)
-            if [[ -d "$dir" && ( "$dir" == feature-* || "$dir" == core || "$dir" == app ) ]]; then
-              changed_modules["$dir"]=1
+
+            # Check if the file is inside 'abc' and if the directory is a valid module (e.g., feature-* or core)
+            if [[ "$file" == abc/* && -d "abc/$dir" && ( "$dir" == feature-* || "$dir" == core || "$dir" == app ) ]]; then
+               changed_modules["$dir"]=1
             fi
-          done <<< "$changed_files"
+          done <<< "$changed_files
 
           # Build JSON array from keys
           module_list=("${!changed_modules[@]}")
