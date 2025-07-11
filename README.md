@@ -826,3 +826,5 @@ changed_modules["app"]=1
 Focused on abc/: The script ignores any changes outside abc/ and focuses solely on modules inside abc.
 
 Avoids Non-Module Changes: If files outside of recognized modules (e.g., README.md or other folders) change, they are ignored.
+
+https://kabcd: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@github.com/kabcd/my-first-android-app.git
