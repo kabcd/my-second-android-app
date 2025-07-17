@@ -2,11 +2,6 @@ name: (PI & LE) Analyze Code Quality for SmartMobile with CodeQL
 
 on:
   workflow_dispatch: { }
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ release/* ]
-    types: [ opened, synchronize, reopened ]
 
 jobs:
   analyze_code:
