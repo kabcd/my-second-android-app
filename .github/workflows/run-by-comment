@@ -3,7 +3,7 @@ name: Add auto-approve to PR
 on:
   pull_request:
     types:
-      - review_requested
+      - opened
   issue_comment:
     types:
       - created
