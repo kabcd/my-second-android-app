@@ -11,7 +11,7 @@ on:
 jobs:
   add_auto_approve:
     name: Auto approve pull request
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
 
     steps:
       - name: Auto-approve PR (Only for issue_comment event)
