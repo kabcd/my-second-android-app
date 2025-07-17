@@ -27,7 +27,7 @@ jobs:
 
           declare -A changed_modules=()
 
-	        # Loop over changed files
+          # Loop over changed files
           while read -r file; do
             # Extract the top-level directory (module)
             dir=$(echo "$file" | cut -d '/' -f1)
