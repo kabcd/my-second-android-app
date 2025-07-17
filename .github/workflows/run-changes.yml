@@ -1,9 +1,7 @@
 name: CI for Changed Modules Only
 
 on:
-  pull_request:
-    types:
-      - opened
+  workflow_dispatch: { }
 
 jobs:
   detect-changed-modules:
