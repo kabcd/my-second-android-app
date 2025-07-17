@@ -16,7 +16,9 @@ jobs:
     steps:
       - name: Auto-approve PR (Only for issue_comment event)
         uses: actions/github-script@v6
-        if: ${{ (github.event_name == 'issue_comment' && contains(github.event.comment.body, 'approvepr')) || (github.event_name == 'pull_request' && contains(github.event.comment.body, 'runtests')) }}
+        if: |
+          (${{ github.event_name == 'issue_comment' }} && contains(github.event.comment.body, 'approvepr')) ||
+          (${{ github.event_name == 'pull_request' }} && contains(github.event.comment.body, 'runtests'))   
         with:
           script: |
             github.rest.pulls.createReview({
