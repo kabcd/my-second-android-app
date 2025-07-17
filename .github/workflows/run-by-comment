@@ -1,1 +1,32 @@
+name: Add auto-approve to PR
+
+on:
+  pull_request:
+    types:
+      - review_requested
+  issue_comment:
+    types:
+      - created
+
+jobs:
+  add_auto_approve:
+    name: Auto approve pull request
+    runs-on: self-hosted
+
+    steps:
+      - name: Auto-approve PR (Only for issue_comment event)
+        uses: actions/github-script@v6
+        if: |
+          (${{ github.event_name == 'issue_comment' }} && contains(github.event.comment.body, 'approvepr')) ||
+          (${{ github.event_name == 'pull_request' }} && contains(github.event.comment.body, 'runtests'))
+        with:
+          script: |
+            github.rest.pulls.createReview({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number, 
+              review_id: 1,
+              event: 'APPROVE'
+            })
+
 
