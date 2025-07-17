@@ -1,21 +1,12 @@
 name: Add auto-approve to PR
 
 on:
-  workflow_dispatch:
-    inputs:
-      app_environment_type:
-        type: choice
-        description: Please select the environment type
-        options:
-          - test
-          - prelive
-          - live
-      app_build_type:
-        type: choice
-        description: Please select the build type
-        options:
-          - debug
-          - release
+  pull_request:
+    types:
+      - opened
+  issue_comment:
+    types:
+      - created
 
 jobs:
   add_auto_approve:
@@ -23,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Auto-approve PR
+      - name: Auto-approve PR (Only for issue_comment event)
         uses: actions/github-script@v6
         if: |
-          (${{ inputs.app_environment_type == "test" }} && ${{ inputs.app_build_type == "debug" }}) ||
-          (${{ inputs.app_environment_type == "live" }} && ${{ inputs.app_build_type == "release" }})   
+          (${{ github.event_name == 'issue_comment' }} && contains(github.event.comment.body, 'approvepr')) ||
+          (${{ github.event_name == 'pull_request' }} && contains(github.event.comment.body, 'runtests'))   
         with:
           script: |
             github.rest.pulls.createReview({
@@ -37,5 +28,3 @@ jobs:
               review_id: 1,
               event: 'APPROVE'
             })
-
-
