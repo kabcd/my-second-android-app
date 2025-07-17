@@ -2,19 +2,20 @@ name: Add auto-approve to PR
 
 on:
   workflow_dispatch:
-    app_environment_type:
-      type: choice
-      description: Please select the environment type
-      options:
-        - test
-        - prelive
-        - live
-    app_build_type:
-      type: choice
-      description: Please select the build type
-      options:
-        - debug
-        - release
+    inputs:
+      app_environment_type:
+        type: choice
+        description: Please select the environment type
+        options:
+          - test
+          - prelive
+          - live
+      app_build_type:
+        type: choice
+        description: Please select the build type
+        options:
+          - debug
+          - release
 
 jobs:
   add_auto_approve:
