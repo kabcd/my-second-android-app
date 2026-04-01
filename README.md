@@ -5,6 +5,7 @@ Read each changed file.
 Extract the top-level folder name using cut -d '/' -f1.
 
 Filter for folders that represent actual modules (like app, core, feature-*).
+[Uploading IMG_NEW.pdf…]()
 
 Add each module name to an associative array (changed_modules) to avoid duplicates.
 
